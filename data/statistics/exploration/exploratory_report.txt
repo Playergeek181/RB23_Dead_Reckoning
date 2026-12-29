@@ -1,0 +1,101 @@
+RELATÓRIO EXPLORATÓRIO DAS MÉTRICAS DO RB23
+============================================================
+
+Ensaios analisados: 13
+  straight: 5
+  square: 5
+  random: 3
+
+1. QUALIDADE DOS DADOS
+------------------------------------------------------------
+Não foram encontrados valores numéricos ausentes.
+Nenhuma métrica numérica relevante foi constante.
+
+2. MÉTRICAS COM MAIOR SEPARAÇÃO ENTRE GRUPOS
+------------------------------------------------------------
+ 1. rmse_position_per_meter: eta²=0.9748; menor média=straight; maior média=square
+ 2. rmse_position_percent: eta²=0.9748; menor média=straight; maior média=square
+ 3. mae_position_per_meter: eta²=0.9624; menor média=straight; maior média=random
+ 4. rmse_position_m: eta²=0.9595; menor média=straight; maior média=random
+ 5. rmse_heading_per_meter_rad_m: eta²=0.9490; menor média=straight; maior média=random
+ 6. mae_position_m: eta²=0.9431; menor média=straight; maior média=random
+ 7. std_position_error_m: eta²=0.9377; menor média=straight; maior média=random
+ 8. final_heading_error_per_meter_rad_m: eta²=0.9191; menor média=straight; maior média=square
+ 9. max_position_error_m: eta²=0.9076; menor média=straight; maior média=random
+10. mae_heading_deg: eta²=0.9041; menor média=straight; maior média=random
+
+Observação: o ranking é descritivo. Com poucas repetições por grupo, ele não deve ser interpretado isoladamente como evidência inferencial.
+
+3. REDUNDÂNCIA ENTRE MÉTRICAS
+------------------------------------------------------------
+Pares com |r| maior ou igual a 0.90: 37
+  - rmse_position_per_meter × rmse_position_percent: r=1.0000
+  - final_position_error_per_meter × final_position_error_percent: r=1.0000
+  - p95_position_error_m × max_position_error_m: r=0.9976
+  - mae_heading_deg × rmse_heading_deg: r=0.9921
+  - mae_position_m × rmse_position_m: r=0.9889
+  - mae_position_per_meter × rmse_position_percent: r=0.9868
+  - mae_position_per_meter × rmse_position_per_meter: r=0.9868
+  - rmse_heading_deg × max_heading_error_deg: r=0.9808
+  - rmse_position_m × max_position_error_m: r=0.9787
+  - mae_position_per_meter × rmse_heading_per_meter_rad_m: r=0.9775
+  - rmse_position_per_meter × rmse_heading_per_meter_rad_m: r=0.9761
+  - rmse_position_percent × rmse_heading_per_meter_rad_m: r=0.9761
+  - rmse_position_m × p95_position_error_m: r=0.9730
+  - mae_position_m × mae_heading_deg: r=0.9705
+  - mae_heading_deg × max_heading_error_deg: r=0.9703
+
+Correlações fortes indicam que duas métricas podem estar descrevendo aspectos muito semelhantes, mas a decisão de manter ou remover uma métrica deve considerar também sua interpretação física.
+
+4. RELAÇÕES COM O ERRO DE POSIÇÃO
+------------------------------------------------------------
+Correlações fortes envolvendo rmse_position_m:
+  - mae_position_m: r=0.9889
+  - max_position_error_m: r=0.9787
+  - p95_position_error_m: r=0.9730
+  - rmse_heading_deg: r=0.9587
+  - mae_heading_deg: r=0.9501
+Correlações fortes envolvendo final_position_error_m:
+  - Nenhuma acima do limiar adotado.
+Correlações fortes envolvendo rmse_position_per_meter:
+  - rmse_position_percent: r=1.0000
+  - mae_position_per_meter: r=0.9868
+  - rmse_heading_per_meter_rad_m: r=0.9761
+  - std_position_error_m: r=0.9434
+
+5. POSSÍVEIS OUTLIERS
+------------------------------------------------------------
+Limiar do escore robusto: 3.50
+  - trial02_random | max_position_error_m=1.2976 | escore robusto=79.7698
+  - trial01_straight | duration_sec=98.4009 | escore robusto=18.2961
+  - trial01_straight | mae_position_per_meter=0.0098 | escore robusto=-13.1071
+  - trial01_straight | final_absolute_heading_error_deg=1.7904 | escore robusto=-12.6472
+  - trial05_straight | final_absolute_heading_error_deg=4.3957 | escore robusto=-11.2448
+  - trial05_straight | mae_position_per_meter=0.0160 | escore robusto=9.4483
+  - trial01_random | net_displacement_m=0.9209 | escore robusto=8.3932
+  - trial03_random | std_position_error_m=0.2699 | escore robusto=-7.7356
+  - trial03_straight | duration_sec=79.3996 | escore robusto=7.5995
+  - trial01_random | mae_position_m=0.4419 | escore robusto=-5.7678
+  - trial01_random | final_position_error_m=1.0211 | escore robusto=5.6840
+  - trial01_random | final_position_error_percent=15.6855 | escore robusto=5.3003
+  - trial01_random | final_position_error_per_meter=0.1569 | escore robusto=5.3003
+  - trial01_random | duration_sec=69.3000 | escore robusto=-4.0386
+  - trial03_straight | cumulative_path_length_m=13.2950 | escore robusto=3.9224
+  - trial02_square | final_heading_error_per_meter_rad_m=0.2055 | escore robusto=-3.8552
+  - trial02_square | mae_position_m=0.2446 | escore robusto=-3.6868
+  - trial02_square | final_absolute_heading_error_deg=54.4580 | escore robusto=-3.5389
+
+Um valor sinalizado não deve ser excluído automaticamente. Ele apenas merece inspeção conjunta com os registros do experimento e com os gráficos correspondentes.
+
+6. ORIENTAÇÃO PARA A PRÓXIMA ETAPA
+------------------------------------------------------------
+A seleção final das métricas deve considerar:
+  - interpretação física clara;
+  - baixa redundância;
+  - capacidade de representar precisão média;
+  - capacidade de representar pior caso;
+  - capacidade de representar deriva acumulada;
+  - comparabilidade entre percursos de comprimentos diferentes;
+  - espaço disponível no artigo.
+
+Nenhuma decisão de exclusão ou seleção foi executada automaticamente por este script.
